@@ -186,7 +186,7 @@
   text-align: center;
 }
 .hero3 h1 {
-  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-size: clamp(1.75rem, 3.9vw, 2.7rem);
   line-height: 1.12;
   margin-bottom: 28px;
   font-family: Georgia, 'Times New Roman', 'Hiragino Mincho ProN', serif;
@@ -215,6 +215,10 @@
   }
   .hero2 h2, .hero2 p {
     margin-left: 0;
+  }
+  .hero3 h1 {
+    white-space: normal;
+    font-size: clamp(1.4rem, 6vw, 1.75rem);
   }
 }
 
