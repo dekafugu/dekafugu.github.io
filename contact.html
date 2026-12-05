@@ -33,63 +33,59 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><a href="about.html">オメテックについて</a></li>
         <li><a href="service.html">提供サービス</a></li>
         <li><a href="campaign.html">キャンペーン</a></li>
-        <li><a href="contact.html" style="color: var(--teal);">お問い合わせ</a></li>
+        <li><a href="contact.html" class="is-current">お問い合わせ</a></li>
         <li><a href="index.html#footer">その他</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<article class="letter contact-page" style="padding-top: 60px; padding-bottom: 80px;">
-  
-  <div class="section-heading" style="text-align: left; margin-top: 0; margin-bottom: 30px;">
-    <h1 class="display" style="font-size: 2.2rem;">お問い合わせ</h1>
+<article class="letter subpage">
+
+  <div class="page-heading">
+    <h1 class="display">お問い合わせ</h1>
   </div>
 
-  <div class="node" style="padding-left: 0; margin-bottom: 0;">
+  <div class="node">
     <!-- メインの導入文 -->
-    <p style="margin-bottom: 28px; font-size: 1.05rem; color: var(--ink); line-height: 1.7;">
+    <p class="page-lead">
       課題は <u>明確でなくても</u> 構いません。「こんなのできる？」でも大丈夫です。<br>
       お気軽にご相談ください。
     </p>
 
-    <!-- 連絡先まとめカード（さっきの落ち着いたトーン） -->
-    <div style="background: var(--paper-deep); padding: 32px; border-radius: var(--radius); border: 1px solid var(--line); margin-bottom: 36px;">
-      
+    <!-- 連絡先まとめカード -->
+    <div class="contact-card">
+
       <!-- メール -->
-      <div style="margin-bottom: 22px; font-size: 1rem;">
-        <span style="font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.78rem; text-transform: uppercase; color: var(--teal-deep); display: block; margin-bottom: 4px;">E-mail</span>
-        <a href="mailto:ometechlab@gmail.com" style="color: var(--teal); text-decoration: underline;">contact@ometech.jp</a>（オメテック 佐藤まで）
+      <div class="contact-row">
+        <span class="contact-label">E-mail</span>
+        <a href="mailto:contact@ometech.jp" class="text-link">contact@ometech.jp</a>（オメテック 佐藤まで）
       </div>
 
       <!-- Googleフォーム -->
-      <div style="margin-bottom: 22px; font-size: 1rem;">
-        <span style="font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.78rem; text-transform: uppercase; color: var(--teal-deep); display: block; margin-bottom: 4px;">または Google Forms</span>
-        <a href="https://forms.gle/urjXXwbvNF7JtZH48" target="_blank" class="btn-primary" style="padding: 10px 24px; font-size: 0.8rem; margin: 6px 0 0 0;">お問い合わせフォーム</a>（外部サイトが開きます）
+      <div class="contact-row">
+        <span class="contact-label">または Google Forms</span>
+        <a href="https://forms.gle/urjXXwbvNF7JtZH48" target="_blank" rel="noopener" class="btn-primary is-mini">お問い合わせフォーム</a>（外部サイトが開きます）
       </div>
 
       <!-- 電話 -->
-      <div style="font-size: 1rem;">
-        <span style="font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.78rem; text-transform: uppercase; color: var(--teal-deep); display: block; margin-bottom: 4px;">Phone</span>
-        <span style="color: var(--ink-soft); font-size: 0.95rem;">恐れ入りますが、お取引のあるお客様へのみ対応しております。</span>
+      <div class="contact-row">
+        <span class="contact-label">Phone</span>
+        <span class="muted">恐れ入りますが、お取引のあるお客様へのみ対応しております。</span>
       </div>
 
     </div>
 
-    <!-- 初回無料相談の案内（カードの外に大人しく配置） -->
-    <div style="margin-bottom: 36px; padding-left: 16px; border-left: 2px solid var(--teal);">
-      <p style="font-size: 0.95rem; color: var(--ink); margin-bottom: 4px; line-height: 1.6;">
-        <strong>初回の技術相談・ボトルネック診断（40分程度）は無料にて承ります。</strong>
-      </p>
-      <p style="font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 0;">
-        ご希望の際は、お問い合わせの際に「技術相談希望」とお書き添えください。
-      </p>
+    <!-- 初回無料相談の案内 -->
+    <div class="side-note">
+      <p><strong>初回の技術相談・ボトルネック診断（40分程度）は無料にて承ります。</strong></p>
+      <p>ご希望の際は、お問い合わせの際に「技術相談希望」とお書き添えください。</p>
     </div>
 
     <!-- ご相談のヒント -->
-    <p style="margin-bottom: 12px; color: var(--ink);">※ お問い合わせの際には、以下の項目を含めて頂けるとスムーズです。</p>
-    <div style="border-left: 3px solid var(--mustard); padding-left: 20px;">
-      <p style="color: var(--ink-soft); font-size: 0.95rem; line-height: 1.8;">
+    <p class="hint-title">※ お問い合わせの際には、以下の項目を含めて頂けるとスムーズです。</p>
+    <div class="hint-box">
+      <p>
         ・<strong>貴社の課題、あるいはお困りごと</strong><br>
         　→ 導入したい技術が決まっている場合には、その技術と導入対象の詳細を教えてください。<br>
         ・<strong>導入までの大まかなご希望スケジュール</strong><br>
@@ -97,16 +93,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         ・<strong>現場見学の可否</strong>
       </p>
     </div>
-
   </div>
-      <!-- トップへ戻るリンク -->
-    <div style="text-align: center; margin-top: 40px;">
-      <a href="index.html" class="btn-primary" style="display: inline-block; padding: 12px 32px; font-size: 0.9rem;">
-        ← トップページへ戻る
-      </a>
-    </div>
 
+  <!-- トップへ戻るリンク -->
+  <div class="back-to-top">
+    <a href="index.html" class="btn-primary is-small">← トップページへ戻る</a>
   </div>
+
 </article>
 
 <footer id="footer">
@@ -114,7 +107,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-cols">
       <div>
         <h3>オメテック - OMETECH</h3>
-        <p style="color:var(--ink-soft); font-size:0.9rem; max-width:32ch;">「大手に頼むほどではないが、現場を改善したい──」オメテックは小さく始めて大きく育てる、『スモールDX』の導入を支援しています。</p>
+        <p class="footer-about">「大手に頼むほどではないが、現場を改善したい──」オメテックは小さく始めて大きく育てる、『スモールDX』の導入を支援しています。</p>
       </div>
       <div>
         <h3>事業</h3>
@@ -135,7 +128,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div>
         <h3>コンタクト</h3>
         <ul>
-          <li><a href="contact.html" style="color: var(--teal);">お問い合わせ</a></li>
+          <li><a href="contact.html" class="is-current">お問い合わせ</a></li>
         </ul>
       </div>
     </div>

@@ -16,67 +16,6 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.ico">
 
-  <style>
-    /* =========================================================
-       Q&A（campaign.html の .cp-qa と同じデザイン）
-       ※ style.css に移せば両ページで共通化できるよ
-       ========================================================= */
-
-    /* ---------- 分野ジャンプ ---------- */
-    .qa-index { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 56px; }
-    .qa-index a {
-      font-size: 0.88rem;
-      color: var(--ink);
-      background: var(--paper-deep);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 8px 14px;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    .qa-index a:hover { border-color: var(--teal); color: var(--teal); }
-
-    /* ---------- 分野ごとのブロック ---------- */
-    .qa-section { scroll-margin-top: 80px; margin-bottom: 56px; }
-    .qa-section .eyebrow-mono {
-      display: block;
-      font-family: 'SFMono-Regular', Consolas, monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      color: var(--teal);
-      margin-bottom: 4px;
-    }
-    .qa-h { font-size: 1.5rem; margin-bottom: 18px; }
-
-    /* ---------- Q&A本体 ---------- */
-    .cp-qa { border-top: 1px solid var(--line); }
-    .cp-qa-item { padding: 22px 0; border-bottom: 1px solid var(--line); }
-    .cp-qa-item dt,
-    .cp-qa-item dd {
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-    .cp-qa-item dt { margin-bottom: 12px; }
-    .cp-qa-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Georgia, serif;
-      font-weight: 700;
-      font-size: 1rem;
-      line-height: 1;
-    }
-    .cp-qa-item dt .cp-qa-mark { background: var(--teal); color: var(--paper); }
-    .cp-qa-item dd .cp-qa-mark { background: var(--paper); color: var(--teal); border: 1px solid var(--teal); }
-    .cp-qa-item dt > span:last-child { font-weight: bold; color: var(--ink); font-size: 1rem; line-height: 1.6; padding-top: 4px; }
-    .cp-qa-item dd > span:last-child { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.85; padding-top: 4px; }
-    .cp-qa-item .qa-p { display: block; margin-top: 10px; }
-    .cp-qa-item a { color: var(--teal); text-decoration: underline; }
-  </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -102,17 +41,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>
 
-<article class="letter contact-page" style="padding-top: 60px; padding-bottom: 80px;">
+<article class="letter subpage">
   
-  <div class="section-heading" style="text-align: left; margin-top: 0; margin-bottom: 30px;">
-    <h1 class="display" style="font-size: 2.2rem;">Q & A</h1>
+  <div class="page-heading">
+    <h1 class="display">Q & A</h1>
   </div>
 
-  <div class="node" style="padding-left: 0; margin-bottom: 30px;">
-    <p style="margin-bottom: 0; font-size: 1.05rem; color: var(--ink); line-height: 1.7;">
+  <p class="page-lead">
       このページでは、お客様とより円滑にお取引できるよう、当事業やサービスの詳細をご案内しています。
-    </p>
-  </div>
+  </p>
 
   <!-- 分野ジャンプ -->
   <nav class="qa-index" aria-label="Q&Aの分野">
@@ -228,7 +165,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 </article>
 
-<div class="closing-section">  
+<div class="closing-section">
   <!-- お問い合わせボタン -->
   <div class="closing-action">
     <a href="contact.html" class="btn-primary">無料相談・お問い合わせはこちら</a>
@@ -240,13 +177,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-cols">
       <div>
         <h3>オメテック - OMETECH</h3>
-        <p style="color:var(--ink-soft); font-size:0.9rem; max-width:32ch;">「大手に頼むほどではないが、現場を改善したい──」オメテックは小さく始めて大きく育てる、『スモールDX』の導入を支援しています。</p>
+        <p class="footer-about">「大手に頼むほどではないが、現場を改善したい──」オメテックは小さく始めて大きく育てる、『スモールDX』の導入を支援しています。</p>
       </div>
       <div>
         <h3>事業</h3>
         <ul>
           <li><a href="about.html">オメテックについて</a></li>
-          <li><a href="questions.html" style="color: var(--teal);">Q & A</a></li>
+          <li><a href="questions.html" class="is-current">Q & A</a></li>
         </ul>
       </div>
       <div>

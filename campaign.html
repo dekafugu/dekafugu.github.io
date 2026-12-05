@@ -25,319 +25,6 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.ico">
 
-  <style>
-    /* =========================================================
-       キャンペーンページ専用スタイル（cp- で始まるクラス）
-       新しいキャンペーンは <section class="cp-campaign" id="..."> を
-       コピーして増やせばOK
-       ========================================================= */
-    .cp-page { max-width: 880px; }
-
-    /* ---------- キャンペーン一覧 ---------- */
-    .cp-index { display: grid; gap: 14px; margin-bottom: 72px; }
-    .cp-index-item {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: center;
-      gap: 18px;
-      background: var(--paper-deep);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 22px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    a.cp-index-item:hover { border-color: var(--teal); transform: translateY(-2px); }
-    .cp-index-item.is-disabled { opacity: 0.55; }
-    .cp-status {
-      font-family: 'SFMono-Regular', Consolas, monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
-      border-radius: 2px;
-      white-space: nowrap;
-      background: var(--teal);
-      color: var(--paper);
-    }
-    .cp-status.is-soon { background: var(--ink-soft); }
-    .cp-status.is-ended { background: var(--line); color: var(--ink-soft); }
-    .cp-index-name { font-weight: bold; font-size: 1.05rem; color: var(--ink); }
-    .cp-index-period { display: block; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.82rem; color: var(--ink-soft); margin-top: 2px; }
-    .cp-index-arrow { color: var(--teal); font-size: 1.2rem; }
-
-    /* ---------- 各キャンペーン ---------- */
-    .cp-campaign {
-      scroll-margin-top: 80px; /* sticky ヘッダーに隠れないように */
-      border-top: 2px solid var(--ink);
-      padding-top: 40px;
-      margin-bottom: 80px;
-    }
-    .cp-campaign-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 24px; }
-    .cp-chip {
-      font-family: 'SFMono-Regular', Consolas, monospace;
-      font-size: 0.82rem;
-      color: var(--ink);
-      background: var(--paper-deep);
-      border: 1px solid var(--line);
-      padding: 5px 12px;
-      border-radius: var(--radius);
-    }
-    .cp-title { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin-bottom: 28px; }
-
-    /* ヒーロー（LP1） */
-    .cp-hero { margin-bottom: 48px; }
-    .cp-hero-img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      object-position: center 30%;
-      border: 1px solid var(--line);
-    }
-
-    /* イントロ（LP3） */
-    .cp-intro {
-      display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 28px;
-      align-items: center;
-      background: var(--paper-deep);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 32px;
-      margin-bottom: 60px;
-    }
-    .cp-intro h3 {
-      font-size: 1.4rem;
-      line-height: 1.5;
-      color: var(--ink);
-      margin-bottom: 16px;
-      border-left: 3px solid var(--mustard);
-      padding-left: 12px;
-    }
-    .cp-intro p { font-size: 1rem; color: var(--ink-soft); line-height: 1.85; }
-    .cp-intro p + p { margin-top: 12px; }
-    .cp-intro img { width: 100%; height: auto; display: block; }
-
-    /* 見出し */
-    .cp-h { font-size: 1.6rem; border-top: 1px solid var(--line); padding-top: 50px; margin-bottom: 20px; }
-    .cp-h.is-first { border-top: none; padding-top: 0; }
-    .cp-lead { font-size: 1rem; color: var(--ink-soft); line-height: 1.85; margin-bottom: 26px; }
-
-    /* 3つのサービス */
-    .cp-services { display: grid; gap: 20px; margin-bottom: 24px; }
-    .cp-service {
-      display: grid;
-      grid-template-columns: 1fr 240px;
-      gap: 24px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--teal);
-      border-radius: var(--radius);
-      padding: 26px;
-    }
-    .cp-service .num { font-family: Georgia, serif; font-weight: 700; font-size: 0.85rem; color: var(--teal); letter-spacing: 0.1em; display: block; margin-bottom: 6px; }
-    .cp-service h4 { font-size: 1.2rem; margin-bottom: 10px; color: var(--ink); }
-    .cp-service p { font-size: 0.95rem; color: var(--ink-soft); line-height: 1.8; }
-    .cp-service p + p { margin-top: 10px; }
-    .cp-spec {
-      background: var(--paper-deep);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      font-size: 0.88rem;
-      line-height: 1.7;
-      align-self: start;
-    }
-    .cp-spec dt { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.75rem; color: var(--teal-deep); letter-spacing: 0.06em; }
-    .cp-spec dd { color: var(--ink); margin-bottom: 10px; }
-    .cp-spec dd:last-child { margin-bottom: 0; }
-
-    .cp-note {
-      background: var(--paper-deep);
-      border-left: 3px solid var(--teal);
-      padding: 16px 20px;
-      font-size: 0.9rem;
-      color: var(--ink-soft);
-      line-height: 1.8;
-      margin-bottom: 60px;
-    }
-
-    /* 料金 */
-    .cp-price {
-      background: var(--paper-deep);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 32px;
-      margin-bottom: 60px;
-    }
-    .cp-price-main { text-align: center; margin-bottom: 28px; }
-    .cp-price-main .big { font-family: Georgia, serif; font-weight: 700; font-size: 2.6rem; color: var(--teal); line-height: 1.2; }
-    .cp-price dl { display: grid; grid-template-columns: max-content 1fr; gap: 14px 22px; font-size: 0.95rem; line-height: 1.7; }
-    .cp-price dt { font-weight: bold; color: var(--ink); }
-    .cp-price dd { color: var(--ink-soft); }
-
-    /* 本導入プラン */
-    .cp-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
-    .cp-plan {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-top: 3px solid var(--ink);
-      border-radius: var(--radius);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-    }
-    .cp-plan .name { font-weight: bold; font-size: 1rem; color: var(--ink); margin-bottom: 4px; }
-    .cp-plan .unit { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 14px; }
-    .cp-plan .regular { font-family: Georgia, serif; font-weight: 700; font-size: 1.6rem; color: var(--ink); line-height: 1.2; margin-bottom: 14px; }
-    .cp-plan .regular small, .cp-plan .after small { font-size: 0.55em; font-weight: normal; }
-    .cp-plan .after {
-      margin-top: auto;
-      background: var(--paper-deep);
-      border-radius: var(--radius);
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      line-height: 1.5;
-    }
-    .cp-plan .after strong { display: block; font-family: Georgia, serif; font-size: 1.25rem; color: var(--teal); }
-    .cp-includes { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.85; padding-left: 20px; margin-bottom: 40px; }
-    .cp-includes li + li { margin-top: 4px; }
-
-    /* ---------- ボタン ---------- */
-    .cp-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      font-family: 'SFMono-Regular', Consolas, monospace;
-      font-size: 0.92rem;
-      font-weight: bold;
-      letter-spacing: 0.06em;
-      padding: 16px 32px;
-      border-radius: 4px;
-      border: 1px solid var(--teal);
-      transition: all 0.25s ease;
-      text-align: center;
-    }
-    .cp-btn:hover { transform: translateY(-2px); }
-    .cp-btn.is-fill { background: var(--teal); color: var(--paper); }
-    .cp-btn.is-fill:hover { background: var(--teal-deep); border-color: var(--teal-deep); }
-    .cp-btn.is-line { background: transparent; color: var(--ink); }
-    .cp-btn.is-line:hover { background: var(--teal); color: var(--paper); }
-    .cp-btn .arrow { transition: transform 0.25s ease; }
-    .cp-btn:hover .arrow { transform: translateX(4px); }
-
-    /* 記事途中の申し込みショートカット */
-    .cp-shortcut {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 24px 4px;
-      margin-bottom: 60px;
-    }
-    .cp-shortcut p { font-weight: bold; color: var(--ink); font-size: 1rem; line-height: 1.6; }
-    .cp-shortcut p small { display: block; font-weight: normal; font-size: 0.85rem; color: var(--ink-soft); }
-
-    /* 最後の申し込みエリア（ボタンのみ） */
-    .cp-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 16px;
-      margin-bottom: 40px;
-    }
-    .cp-actions .cp-btn { min-width: 300px; }
-
-    /* 流れ */
-    .cp-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 60px; }
-    .cp-step { background: var(--paper-deep); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; position: relative; }
-    .cp-step .tag {
-      font-family: 'SFMono-Regular', Consolas, monospace;
-      background: var(--ink);
-      color: var(--paper);
-      padding: 3px 10px;
-      font-size: 0.8rem;
-      border-radius: 2px;
-      display: inline-block;
-      margin-bottom: 12px;
-    }
-    .cp-step.is-goal .tag { background: var(--teal); }
-    .cp-step h4 { font-size: 1.05rem; margin-bottom: 8px; }
-    .cp-step p { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.75; }
-    .cp-step:not(:last-child)::after {
-      content: '▶';
-      position: absolute;
-      right: -14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--teal);
-      font-size: 0.85rem;
-      z-index: 1;
-    }
-
-    /* よくあるご質問（Q と A を分けた一覧） */
-    .cp-qa { margin-bottom: 60px; border-top: 1px solid var(--line); }
-    .cp-qa-item { padding: 22px 0; border-bottom: 1px solid var(--line); }
-    .cp-qa-item dt,
-    .cp-qa-item dd {
-      display: grid;
-      grid-template-columns: 32px 1fr;
-      gap: 14px;
-      align-items: start;
-    }
-    .cp-qa-item dt { margin-bottom: 12px; }
-    .cp-qa-mark {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: Georgia, serif;
-      font-weight: 700;
-      font-size: 1rem;
-      line-height: 1;
-    }
-    .cp-qa-item dt .cp-qa-mark { background: var(--teal); color: var(--paper); }
-    .cp-qa-item dd .cp-qa-mark { background: var(--paper); color: var(--teal); border: 1px solid var(--teal); }
-    .cp-qa-item dt span:last-child { font-weight: bold; color: var(--ink); font-size: 1rem; line-height: 1.6; padding-top: 4px; }
-    .cp-qa-item dd span:last-child { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.85; padding-top: 4px; }
-
-    /* 注意事項 */
-    .cp-notice { background: var(--paper); border: 1px dotted var(--teal); border-radius: var(--radius); padding: 28px; margin-bottom: 50px; }
-    .cp-notice h3 { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 0.9rem; color: var(--teal-deep); letter-spacing: 0.1em; margin-bottom: 14px; }
-    .cp-notice ul { list-style: disc; padding-left: 20px; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.8; }
-    .cp-notice li + li { margin-top: 8px; }
-
-    .cp-back { text-align: right; font-size: 0.85rem; }
-    .cp-back a { color: var(--teal); }
-
-    /* ---------- タブレット ---------- */
-    @media (max-width: 900px) {
-      .cp-steps { grid-template-columns: repeat(2, 1fr); }
-      .cp-step:nth-child(2)::after { display: none; }
-    }
-
-    /* ---------- スマホ ---------- */
-    @media (max-width: 760px) {
-      .cp-index-item { grid-template-columns: 1fr auto; }
-      .cp-index-item .cp-status { grid-column: 1 / -1; justify-self: start; }
-      .cp-intro { grid-template-columns: 1fr; padding: 24px; }
-      .cp-intro img { max-width: 220px; margin: 0 auto; }
-      .cp-service { grid-template-columns: 1fr; padding: 22px; }
-      .cp-plans { grid-template-columns: 1fr; }
-      .cp-steps { grid-template-columns: 1fr; }
-      .cp-step:nth-child(2)::after { display: block; }
-      .cp-step:not(:last-child)::after { content: '▼'; right: auto; left: 50%; top: auto; bottom: -16px; transform: translateX(-50%); }
-      .cp-price dl { grid-template-columns: 1fr; gap: 4px; }
-      .cp-price dd { margin-bottom: 10px; }
-      .cp-shortcut { flex-direction: column; align-items: stretch; text-align: center; }
-      .cp-actions .cp-btn, .cp-shortcut .cp-btn { min-width: 0; width: 100%; }
-    }
-  </style>
 </head>
 <body>
 <!-- Google Tag Manager (noscript) -->
@@ -357,7 +44,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <li><a href="index.html">トップ</a></li>
         <li><a href="about.html">オメテックについて</a></li>
         <li><a href="service.html">提供サービス</a></li>
-        <li><a href="campaign.html" style="color: var(--teal);">キャンペーン</a></li>
+        <li><a href="campaign.html" class="is-current">キャンペーン</a></li>
         <li><a href="contact.html">お問い合わせ</a></li>
         <li><a href="index.html#footer">その他</a></li>
       </ul>
@@ -365,21 +52,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>
 
-<main class="letter contact-page cp-page" style="padding-top: 60px; padding-bottom: 80px;">
+<main class="letter subpage cp-page">
 
   <!-- ===================== ページ見出し ===================== -->
-  <div class="section-heading" id="campaign-list" style="text-align: left; margin-top: 0; margin-bottom: 30px; scroll-margin-top: 80px;">
+  <div class="page-heading" id="campaign-list">
     <span class="eyebrow">CAMPAIGN</span>
-    <h1 class="display hero-heading-large" style="margin-bottom: 12px;">キャンペーン一覧</h1>
-    <p style="color: var(--ink-soft); font-size: 1rem; line-height: 1.7;">
+    <h1 class="display hero-heading-large">キャンペーン一覧</h1>
+    <p>
       オメテックでは、サービスをお気軽にお試しいただけるキャンペーンを随時実施しています。
     </p>
   </div>
 
   <!-- ===================== キャンペーン一覧 ===================== -->
   <nav class="cp-index" aria-label="キャンペーン一覧">
+    <a href="#ai-input" class="cp-index-item">
+      <span class="cp-status is-preparing">受付準備中</span>
+      <span>
+        <span class="cp-index-name">AI書類入力サービス 月額3か月無料キャンペーン</span>
+        <span class="cp-index-period">お申込み期間：2026.12.15（火）〜 2027.1.29（金）</span>
+      </span>
+      <span class="cp-index-arrow" aria-hidden="true">↓</span>
+    </a>
+
     <a href="#mieruka-trial" class="cp-index-item">
-      <!-- 11/16になったら「受付中」に変えてね（下のセクション内のバッジも） -->
       <span class="cp-status">受付中</span>
       <span>
         <span class="cp-index-name">3万円で見える化お試しサービス</span>
@@ -388,17 +83,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="cp-index-arrow" aria-hidden="true">↓</span>
     </a>
 
-    <!-- 次のキャンペーンが決まったら、このブロックを書き換えてね -->
-    <div class="cp-index-item is-disabled">
-      <span class="cp-status is-soon">COMING SOON</span>
-      <span>
-        <span class="cp-index-name">次回のキャンペーンは準備中です</span>
-        <span class="cp-index-period">決まり次第、こちらでお知らせします</span>
-      </span>
-      <span></span>
-    </div>
-
-    <!-- 終了したキャンペーンの例（終了したら status を is-ended にして残す） -->
+    <!-- 終了したキャンペーンは、<a> を <div class="cp-index-item is-disabled"> に、status を is-ended にして残す -->
     <!--
     <div class="cp-index-item is-disabled">
       <span class="cp-status is-ended">終了</span>
@@ -410,6 +95,166 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     -->
   </nav>
+
+
+  <!-- =====================================================================
+       キャンペーン②：AI書類入力サービス（商工会12月号チラシ）
+       ===================================================================== -->
+  <section class="cp-campaign" id="ai-input" aria-labelledby="ai-input-title">
+
+    <div class="cp-campaign-meta">
+      <span class="cp-status is-preparing">受付準備中</span>
+      <span class="cp-chip">お申込み期間：2026年12月15日（火）〜 1月29日（金）</span>
+    </div>
+
+    <h2 class="display cp-title" id="ai-input-title">AI書類入力サービス<br>月額3か月無料キャンペーン</h2>
+
+    <!-- ヒーロー -->
+    <div class="cp-hero">
+      <img src="LP4.png" alt="その書類、いつまで手入力しますか？ 注文書・作業日報・FAXなどの書類に埋もれて困っている事務員のイラスト" class="cp-hero-img is-natural">
+    </div>
+
+    <!-- イントロ -->
+    <div class="cp-intro is-text-only">
+      <div>
+        <h3 class="display">その入力作業、AIにまかせませんか？</h3>
+        <p>取引先から届く注文書やFAX、社内の作業日報、パソコンのアプリからアプリへのコピペ作業…。毎日のことなので慣れてはいても、時間はかかりますし、打ち間違いや転記ミスの心配もつきまといます。</p>
+        <p>こうした入力作業を、AIが読み取って自動で行うアプリを、貴社の業務に合わせてご用意します。</p>
+        <p>AIは書類を「読んで理解する」ので、手書きの書類や、取引先ごとに形式が違う書類も読み取れます。表記ゆれの統一や、誤字・計算ミスのチェックもまとめて行います。</p>
+      </div>
+    </div>
+
+    <!-- 動画 -->
+    <h3 class="display cp-h is-first">「本当に読めるの？」に動画でお答えします</h3>
+    <p class="cp-lead">形式の異なる複数の書類を読み取り、Excelへ自動で入力する様子をYouTubeで公開しています。ボタンひとつで入力作業が終わる様子を、ぜひご覧ください。</p>
+    <div class="video-frame cp-video">
+      <iframe src="https://www.youtube.com/embed/pzjVmZmofDY" title="AIで書類を読み取りExcelへ自動入力するデモ動画" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <p class="cp-video-caption">動画が表示されない場合は、<a href="https://youtu.be/pzjVmZmofDY" target="_blank" rel="noopener">YouTubeで直接ご覧ください</a>。</p>
+
+    <!-- 効果の目安 -->
+    <div class="cp-calc">
+      <p class="cp-calc-row">書類1枚 3分 × 1日 15枚 × 月 20日 ＝ <strong>月 およそ15時間</strong></p>
+      <p>この時間のほとんどを、ボタンを押すだけの作業に置き換えられます。浮いた時間は、人にしかできない仕事に回せます。</p>
+      <p class="cp-calc-note">※ 計算の一例です。実際の効果は、書類の種類や枚数、入力する項目によって変わります。</p>
+    </div>
+
+    <!-- 料金 -->
+    <h3 class="display cp-h">料金</h3>
+    <div class="cp-price">
+      <div class="cp-price-main">
+        <span class="mono cp-price-label">CAMPAIGN PRICE</span>
+        <p class="big"><span class="yen">導入費 </span>100,000<span class="yen">円</span><span class="tax">（税別）</span></p>
+        <p class="plus">＋ 月額 <s>10,000円</s> → <strong>3か月無料</strong></p>
+      </div>
+      <dl>
+        <dt>無料お試し</dt>
+        <dd>読み取りお試しアプリのご提供と、ヒアリングによる自動化範囲のご提案</dd>
+        <dt>月額料金</dt>
+        <dd>10,000円（税別）<br><small>※キャンペーン期間中のお申し込みで、最初の3か月間は無料です。</small></dd>
+        <dt>ご契約期間</dt>
+        <dd>6か月単位での更新</dd>
+      </dl>
+    </div>
+
+    <!-- 申し込みショートカット -->
+    <div class="cp-shortcut">
+      <p>まずは無料のお試しから始めてみませんか？<small>「この書類は読める？」といったご質問だけでも歓迎です。</small></p>
+      <a href="https://forms.gle/xxx" class="cp-btn is-fill" target="_blank" rel="noopener">
+        お申し込みフォームへ <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <!-- 流れ -->
+    <h3 class="display cp-h">ご利用の流れ</h3>
+    <div class="cp-steps is-3">
+      <div class="cp-step">
+        <span class="tag">STEP 1</span>
+        <h4>お申し込み</h4>
+        <p>お申し込みフォームからご連絡ください。内容を確認のうえ、こちらからご連絡いたします。</p>
+      </div>
+      <div class="cp-step">
+        <span class="tag">STEP 2</span>
+        <h4>ヒアリング・無料お試し</h4>
+        <p>貴社にお伺いし、お困りごとを伺います。ご希望の方には、書類の読み取りだけを試せる「読み取りお試しアプリ」をご提供しますので、手書きの書類なども本当に読めるかお確かめください。</p>
+      </div>
+      <div class="cp-step is-goal">
+        <span class="tag">STEP 3</span>
+        <h4>導入と運用</h4>
+        <p>貴社の業務に合わせて開発したアプリを、パソコンに入れるだけで使える形でお届けします。</p>
+      </div>
+    </div>
+
+    <!-- オメテックのサポート -->
+    <h3 class="display cp-h">地元ならではの、安心サポート</h3>
+    <div class="cp-points">
+      <div class="cp-point">
+        <h4>🚗 会社まで伺います</h4>
+        <p>青梅から近隣の会社様へ直接お伺いし、実際の書類や作業を見ながら一緒に考えます。</p>
+      </div>
+      <div class="cp-point">
+        <h4>🖥️ パソコンに入れるだけ</h4>
+        <p>難しい設定は不要です。使い方も、分かるまで丁寧にご説明します。</p>
+      </div>
+      <div class="cp-point">
+        <h4>🔧 変わっても直します</h4>
+        <p>書類の様式が変わった、項目を増やしたい、といった場合もアプリの修正で対応します。</p>
+      </div>
+    </div>
+
+    <!-- よくあるご質問 -->
+    <h3 class="display cp-h">よくあるご質問</h3>
+    <div class="cp-qa">
+      <dl class="cp-qa-item">
+        <dt><span class="cp-qa-mark" aria-hidden="true">Q</span><span>手書きの書類やFAXでも読み取れますか？</span></dt>
+        <dd><span class="cp-qa-mark" aria-hidden="true">A</span><span>はい、読み取れます。文字のくせや書類の状態によって読み取りやすさが変わりますので、無料の読み取りお試しアプリで、貴社の実際の書類をお試しください。</span></dd>
+      </dl>
+      <dl class="cp-qa-item">
+        <dt><span class="cp-qa-mark" aria-hidden="true">Q</span><span>いま使っているRPAから置き換えられますか？</span></dt>
+        <dd><span class="cp-qa-mark" aria-hidden="true">A</span><span>はい、置き換えられます。RPAは決まった手順をなぞる仕組みのため、書類の形式や画面が少し変わるだけで止まってしまいがちです。AIは内容を読んで判断するので、こうした変化にも柔軟に対応でき、止まるたびに設定を直す手間がかかりません。高額なライセンス費用もかからず、月額10,000円（税別）で運用いただけます。いまRPAで行っている作業の内容を伺い、置き換えの方法をご提案します。</span></dd>
+      </dl>
+      <dl class="cp-qa-item">
+        <dt><span class="cp-qa-mark" aria-hidden="true">Q</span><span>読み取った内容は、どこに入力されますか？</span></dt>
+        <dd><span class="cp-qa-mark" aria-hidden="true">A</span><span>Excelへの入力のほか、会計・販売管理ソフトなどの外部サービスとはAPIで連携し、直接登録することもできます。いまお使いの社内システムについてもご相談ください。</span></dd>
+      </dl>
+      <dl class="cp-qa-item">
+        <dt><span class="cp-qa-mark" aria-hidden="true">Q</span><span>書類のデータが外部に送られたり、AIの学習に使われたりしませんか？</span></dt>
+        <dd><span class="cp-qa-mark" aria-hidden="true">A</span><span>読み取りには外部のAIサービスを利用するため、その際に書類のデータがサービスへ送られます。ただし、送られたデータがAIの学習に使用されることはありません。</span></dd>
+      </dl>
+      <dl class="cp-qa-item">
+        <dt><span class="cp-qa-mark" aria-hidden="true">Q</span><span>パソコンに詳しい社員がいなくても大丈夫ですか？</span></dt>
+        <dd><span class="cp-qa-mark" aria-hidden="true">A</span><span>はい、問題ありません。アプリはパソコンに入れるだけで使える形でお届けし、使い方も分かるまで丁寧にご説明します。導入後の困りごとにも対応いたします。</span></dd>
+      </dl>
+      <dl class="cp-qa-item">
+        <dt><span class="cp-qa-mark" aria-hidden="true">Q</span><span>無料お試しの後、必ず契約しないといけませんか？</span></dt>
+        <dd><span class="cp-qa-mark" aria-hidden="true">A</span><span>いいえ。無理に本導入をおすすめすることはございません。お気軽にお試しください。</span></dd>
+      </dl>
+    </div>
+
+    <!-- 注意事項 -->
+    <div class="cp-notice">
+      <h3>注意事項</h3>
+      <ul>
+        <li>AIによる読み取りの精度は100%ではありません。精度を重視される場合は、読み取りお試しアプリにて事前にご確認ください。</li>
+        <li>PC環境や連携先のサービス・ソフトウェアの条件などにより、ご提供できない場合があります。あらかじめご了承ください。</li>
+        <li>本サービスは月額課金制となっており、ご契約期間は6か月単位での更新となります。</li>
+        <li>本キャンペーンのお申込み期間は、2026年12月15日（火）から2027年1月29日（金）までです。</li>
+      </ul>
+    </div>
+
+    <!-- 申し込み・問い合わせ -->
+    <div class="cp-actions">
+      <a href="https://forms.gle/xxx" class="cp-btn is-fill" target="_blank" rel="noopener">
+        お申し込みフォームへ <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a href="contact.html" class="cp-btn is-line">
+        このキャンペーンについて質問する <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <p class="cp-back"><a href="#campaign-list">↑ キャンペーン一覧へ戻る</a></p>
+  </section>
+  <!-- ===================== /キャンペーン② ===================== -->
 
 
   <!-- =====================================================================
@@ -498,9 +343,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h3 class="display cp-h">お試しの料金・ご利用条件</h3>
     <div class="cp-price">
       <div class="cp-price-main">
-        <span class="mono" style="font-size: 0.8rem; color: var(--teal); letter-spacing: 0.1em;">TRIAL PRICE</span>
-        <p class="big">30,000<span style="font-size: 1.2rem;">円</span><span style="font-size: 1rem; color: var(--ink-soft);">（税別）</span></p>
-        <p style="font-size: 0.9rem; color: var(--ink-soft);">税込 33,000円</p>
+        <span class="mono cp-price-label">TRIAL PRICE</span>
+        <p class="big">30,000<span class="yen">円</span><span class="tax">（税別）</span></p>
+        <p class="tax-in">税込 33,000円</p>
       </div>
       <dl>
         <dt>対象</dt>
@@ -510,13 +355,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <dt>料金に含むもの</dt>
         <dd>事前のヒアリング・現地調査、デバイスの製作・据え付け・調整、出張費（青梅市および近隣地域）</dd>
         <dt>お客様に<br>ご用意いただくもの</dt>
-        <dd>データの記録・閲覧用のパソコン1台（Windows）<br><span style="font-size: 0.88rem;">※体験期間中は電源を入れたままにしていただく必要があります。また、受信用ソフトのインストールをお願いする場合があります。</span></dd>
+        <dd>データの記録・閲覧用のパソコン1台（Windows）<br><small>※体験期間中は電源を入れたままにしていただく必要があります。また、受信用ソフトのインストールをお願いする場合があります。</small></dd>
         <dt>出張エリア</dt>
-        <dd>青梅市および近隣地域<br><span style="font-size: 0.88rem;">※遠方の事業所様は、別途出張費を頂戴する場合があります。</span></dd>
+        <dd>青梅市および近隣地域<br><small>※遠方の事業所様は、別途出張費を頂戴する場合があります。</small></dd>
         <dt>お支払い</dt>
         <dd>サービス提供後、請求書払い</dd>
         <dt>お申込み期間</dt>
-        <dd>2026年11月16日（月）〜 12月18日（金）<br><span style="font-size: 0.88rem;">※設置は2027年1月以降になる場合があります。</span></dd>
+        <dd>2026年11月16日（月）〜 12月18日（金）<br><small>※設置は2027年1月以降になる場合があります。</small></dd>
       </dl>
     </div>
 
@@ -558,14 +403,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- 効果 -->
     <h3 class="display cp-h">見える化で、何が変わるのか</h3>
-    <div style="font-size: 1rem; color: var(--ink-soft); line-height: 1.9; margin-bottom: 60px;">
-      <p style="margin-bottom: 18px;">
+    <div class="cp-body">
+      <p>
         最初にお伝えしておきたいのは、「見える化そのものがゴールではない」ということです。デバイスを取り付けてグラフを眺めているだけでは、売上も利益も変わりません。大切なのは、データによって初めて分かった事実をもとに、現場のやり方を少しずつ変えていくことです。
       </p>
-      <div class="pull" style="font-style: normal; font-size: 1.1rem; margin: 28px 0; font-family: sans-serif; font-weight: bold; color: var(--ink);">
+      <div class="pull">
         データは「改善の出発点」。そこから先の打ち手こそが利益を生みます。
       </div>
-      <p style="margin-bottom: 18px;">
+      <p>
         たとえば、機械が止まっている時間を記録してみると、段取り替えや材料待ちといった、感覚では見過ごしていた停止が浮かび上がることがあります。機械を止めずに済む準備作業（外段取り）を増やしたり、頻繁に止まる原因を一つずつ取り除いたりすれば、設備も人も増やさないまま、生産できる量を増やすことができます。
       </p>
       <p>
@@ -661,8 +506,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
   <!-- トップへ戻るリンク -->
-  <div style="text-align: center; margin-top: 40px;">
-    <a href="index.html" class="btn-primary" style="display: inline-block; padding: 12px 32px; font-size: 0.9rem;">
+  <div class="back-to-top">
+      <a href="index.html" class="btn-primary is-small">
       ← トップページへ戻る
     </a>
   </div>
@@ -675,7 +520,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="footer-cols">
       <div>
         <h3>オメテック - OMETECH</h3>
-        <p style="color:var(--ink-soft); font-size:0.9rem; max-width:32ch;">「大手に頼むほどではないが、現場を改善したい──」オメテックは小さく始めて大きく育てる、『スモールDX』の導入を支援しています。</p>
+        <p class="footer-about">「大手に頼むほどではないが、現場を改善したい──」オメテックは小さく始めて大きく育てる、『スモールDX』の導入を支援しています。</p>
       </div>
       <div>
         <h3>事業</h3>
@@ -690,7 +535,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="service.html">サービス例</a></li>
           <li><a href="cases.html">導入事例</a></li>
           <li><a href="introduction.html">動画で見る技術紹介</a></li>
-          <li><a href="campaign.html" style="color: var(--teal);">キャンペーン</a></li>
+          <li><a href="campaign.html" class="is-current">キャンペーン</a></li>
         </ul>
       </div>
       <div>
